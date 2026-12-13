@@ -1,0 +1,70 @@
+# 订单 S1-PROTO-020 · 房态图原型 验收取证日志
+# 说明：逐条验收条款（AC）的真实复跑命令、实际输出与结论；截图见 docs/screens。
+
+## 环境与基础命令（真实退出码）
+命令1: npm install --no-audit --no-fund
+输出: added 205 packages in 12s
+退出码: 0
+命令2: npx tsc --noEmit
+输出: 无输出，类型检查通过
+退出码: 0
+命令3: npx vitest run
+输出: Test Files 2 passed (2); Tests 38 passed (38)
+退出码: 0
+命令4: npm run build
+输出: 3903 modules transformed; dist/assets/index-CQqpP83C.js 447.57 kB; dist/assets/index-B9dg-yCE.css 156.70 kB; built in 25.77s
+退出码: 0
+命令5: 静态产物截图复跑（headless Chromium，1600x1000，zh-CN，共 12 张画板）
+输出: SHOTS=12 01-3f-plan.png,02-5f-plan.png,03-6f-plan.png,04-list-view.png,05-filter-dimmed.png,06-filter-no-match.png,07-plan-error-degrade.png,08-loading-skeleton.png,09-empty-floor.png,10-api-error.png,11-hover-card.png,12-room-drawer.png
+退出码: 0
+
+## AC1 图例包含 6 种房源状态，平面图中每种状态至少出现 1 个色块
+命令: npx vitest run --reporter=verbose
+实际输出:
+  ✓ AC1 legend and six statuses > renders six legend entries with distinct swatch colours
+  ✓ AC1 legend and six statuses > renders at least one plan block per status on every floor
+截图复跑实际输出（脚本采集的页面 DOM 事实）:
+  3F: 图例 6 项；色块 8 个，状态集合 = vacant, reserved, locked, rented, expiring, maintenance
+  5F: 色块 7 个，状态集合 = vacant, reserved, locked, rented, expiring, maintenance
+  6F: 色块 6 个，状态集合 = vacant, reserved, locked, rented, expiring, maintenance
+结论: 图例 6 项且色值互异；3F/5F/6F 分别渲染 8/7/6 个色块，六状态在每层全部覆盖，通过。
+证据: docs/screens/01-3f-plan.png, docs/screens/02-5f-plan.png, docs/screens/03-6f-plan.png, docs/checks/ac-states.log
+
+## AC2 顶部 4 个统计项可见，出租率与样例色块数据一致
+命令: npx vitest run --reporter=verbose
+实际输出:
+  ✓ AC2 top statistics > shows four stat items with values matching the floor snapshot
+  ✓ AC2 top statistics > recomputes the rate for another floor
+截图复跑实际输出:
+  3F: 总房源数=8，空置数=2，出租率=37.5%，即将到期数=1（口径：已出租含即将到期 3 / 8）
+  5F: 总房源数=7，空置数=1，出租率=42.9%，即将到期数=1
+  6F: 总房源数=6，空置数=1，出租率=33.3%，即将到期数=1
+结论: 总房源数、空置数、出租率、即将到期数四项均可见；出租率由样例色块数据现算（3F = 3/8 = 37.5%），与色块数据一致，通过。
+证据: docs/screens/01-3f-plan.png, docs/checks/ac-states.log
+
+## AC3 筛选后不匹配的色块显示为灰色（截图）
+命令: 静态产物截图复跑（?floor=3F&status=vacant 与 ?floor=3F&areaMin=400&areaMax=500）
+实际输出:
+  筛选 vacant: 色块 8 个全部保留，命中 2（3F-301、3F-3WB），置灰 6；命中块底色 rgb(34, 160, 107)、实线边，置灰块底色 rgb(216, 221, 228)、虚线边、灰字
+  筛选无命中: 色块 8 个全部保留并全部置灰，提示条文案为「当前筛选条件下没有匹配的房源，平面图与列表中的房源已全部置灰。」
+结论: 筛选后不匹配色块保持可见并置灰（不隐藏），无命中时全块置灰且带提示，符合要求，通过。
+证据: docs/screens/05-filter-dimmed.png, docs/screens/06-filter-no-match.png, docs/checks/ac-states.log
+
+## AC4 存在平面图加载失败后降级为列表视图的画板，且带提示文案
+命令: 静态产物截图复跑（?floor=3F&scene=plan-error）
+实际输出:
+  提示文案: 「平面图加载失败，已自动降级为列表视图」+ 说明「楼层平面资源加载失败，房源数据未受影响；可点击重试恢复平面图。」
+  平面色块数量 = 0；列表视图 7 列、8 行，附「重试平面图」入口
+结论: plan-error 画板带提示文案并降级为完整列表视图，通过。
+证据: docs/screens/07-plan-error-degrade.png, docs/checks/ac-states.log
+
+## 附加画板（同批复跑，非验收条款）
+加载骨架屏: 8 个骨架块，提示「平面图加载中…」
+楼层空态: 「3F 暂无房源」+「该楼层的房源尚未录入，可切换其他楼层查看。」
+数据错误: 「房源数据加载失败」+ 重试按钮，点击重试恢复平面图
+悬停浮卡: 3F-301 空置，68㎡，工位数 6，目录价 12,800 元/月，状态空置
+房间抽屉: 3F-304 已出租，55㎡，工位数 6，11,200 元/月，当前租户、跟进人等详情待接入，原型仅展示字段骨架
+控制台错误: 0；页面错误: 0
+
+## 结论汇总
+AC1 通过 | AC2 通过 | AC3 通过 | AC4 通过；类型检查 EXIT=0，测试 EXIT=0（38/38），构建 EXIT=0，截图复跑 EXIT=0。

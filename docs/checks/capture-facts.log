@@ -1,0 +1,16 @@
+SHOTS=12 01-3f-plan.png,02-5f-plan.png,03-6f-plan.png,04-list-view.png,05-filter-dimmed.png,06-filter-no-match.png,07-plan-error-degrade.png,08-loading-skeleton.png,09-empty-floor.png,10-api-error.png,11-hover-card.png,12-room-drawer.png
+FLOOR3={"legendCount":6,"legendLabels":["空置","已预留","已锁定（报价中）","已出租","即将到期（90 天内）","维修中"],"legendCounts":["2","1","1","2","1","1"],"blockCount":8,"blockStatuses":["vacant","reserved","locked","rented","expiring","maintenance","rented","vacant"],"statusCoverage":["expiring","locked","maintenance","rented","reserved","vacant"]}
+STATS3={"total":"8","vacant":"2","rate":"37.5%","expiring":"1","rateHint":"3 / 8 套（已出租含即将到期）"}
+FLOOR5={"blockCount":7,"statusCoverage":["expiring","locked","maintenance","rented","reserved","vacant"],"total":"7","rate":"42.9%","vacant":"1","expiring":"1"}
+FLOOR6={"blockCount":6,"statusCoverage":["expiring","locked","maintenance","rented","reserved","vacant"],"total":"6","rate":"33.3%","vacant":"1","expiring":"1"}
+LIST={"headers":["房源编号","楼层","面积","工位数","状态","当前租户","到期日"],"rows":8,"firstRow":"7 | 3F-301 / 3F / 68㎡ / 6 / 空置 / — / —"}
+FILTERED={"total":8,"dimmed":6,"matched":2,"matchedIds":["3F-301","3F-3WB"],"dimmedStyle":{"background":"rgb(216, 221, 228)","color":"rgb(107, 116, 128)","borderStyle":"dashed"},"matchedStyle":{"background":"rgb(34, 160, 107)","color":"rgb(255, 255, 255)","borderStyle":"solid"},"legendVisible":6}
+NO_MATCH={"blocks":8,"dimmed":8,"banner":"当前筛选条件下没有匹配的房源，平面图与列表中的房源已全部置灰。清除筛选条件"}
+PLAN_ERROR={"alertText":"平面图加载失败，已自动降级为列表视图楼层平面资源加载失败，房源数据未受影响；可点击重试恢复平面图。","planBlocks":0,"tableRows":8,"headers":["房源编号","楼层","面积","工位数","状态","当前租户","到期日"],"state":"plan-error"}
+LOADING={"hint":"平面图加载中…","skeletonBlocks":8}
+EMPTY_FLOOR={"text":"暂无数据3F 暂无房源该楼层的房源尚未录入，可切换其他楼层查看。"}
+API_ERROR={"text":"房源数据加载失败房态服务暂时不可用，请稍后重试。原型中点击重试即可恢复。重试"}
+HOVER={"cardText":"3F-301空置面积68㎡工位数6目录价12,800 元/月状态空置","visible":true}
+DRAWER={"text":"3F-304已出租楼层3F房源类型独立办公室面积55㎡朝向西工位数6目录价11,200 元/月当前租户岚序科技合同到期2027-09-30合同、带看记录与租户联系人等详情数据待接入，本原型只展示侧栏骨架。"}
+CONSOLE_ERRORS=0 []
+PAGE_ERRORS=0 []
